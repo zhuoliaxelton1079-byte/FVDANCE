@@ -3,14 +3,22 @@ window.PERFORMANCES_COPY = {
   title: "Past Performances",
   intro: "Highlights from our stages across Wisconsin, including the Fox Valley Performing Arts Center and the Oshkosh Grand Opera House, plus community festivals and events.",
   clipsTitle: "Performance Clips",
-  galleryTitle: "Performance Photos",
+  galleryTitle: "Stage Performances",
+  communityTitle: "Community Events",
+  communityIntro: "Sharing Chinese dance at festivals, schools, and celebrations across the Fox Valley.",
+  communityPhotos: [
+    { id: "community-1", caption: "Lunar New Year celebration", placeholder: "Drop a community event photo", src: "media/cp1.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+    { id: "community-2", caption: "Community cultural festival", placeholder: "Drop a community event photo", src: "media/cp2.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+    { id: "community-3", caption: "Local showcase", placeholder: "Drop a community event photo", src: "media/cp3.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+    { id: "community-4", caption: "Neighborhood celebration", placeholder: "Drop a community event photo", src: "media/cp4.png", fit: "cover", col: "auto", ratio: "3 / 2" }
+  ],
   galleryPhotos: [
-    { id: "gallery-1", caption: "Fox Valley Performing Arts Center, 2023", placeholder: "Drop a performance photo", src: "media/c1.jpg" },
-    { id: "gallery-2", caption: "Oshkosh Grand Opera House, 2022", placeholder: "Drop a performance photo", src: "media/c2.png" },
-    { id: "gallery-3", caption: "Lunar New Year Festival", placeholder: "Drop a performance photo" },
-    { id: "gallery-4", caption: "Community Cultural Fair", placeholder: "Drop a performance photo" },
-    { id: "gallery-5", caption: "Solo fan dance showcase", placeholder: "Drop a performance photo" },
-    { id: "gallery-6", caption: "Youth ensemble rehearsal", placeholder: "Drop a performance photo" }
+    { id: "gallery-1", caption: "Fox Valley Performing Arts Center, 2023", placeholder: "Drop a performance photo", src: "media/p1%20left.jpg", fit: "contain", col: "auto", ratio: "3 / 2" },
+    { id: "gallery-2", caption: "Oshkosh Grand Opera House, 2022", placeholder: "Drop a performance photo", src: "media/P1%20middle.jpg", fit: "cover", col: "auto", ratio: "3 / 2" },
+    { id: "gallery-3", caption: "Lunar New Year Festival", placeholder: "Drop a performance photo", src: "media/p1%20right.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+    { id: "gallery-4", caption: "Community Cultural Fair", placeholder: "Drop a performance photo", src: "media/p2%20right.jpg", fit: "cover", col: "auto", ratio: "3 / 2" },
+    { id: "gallery-5", caption: "Solo fan dance showcase", placeholder: "Drop a performance photo", src: "media/P2%20middle.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+    { id: "gallery-6", caption: "Youth ensemble rehearsal", placeholder: "Drop a performance photo", src: "media/p2%20left.jpg", fit: "cover", col: "auto", ratio: "3 / 2" }
   ],
   videoClips: [
     { id: "video-1", caption: "Group Dance Performances", placeholder: "Drop a video thumbnail", video: "media/dance-clip-web.mp4", hasVideo: true, noVideo: false },

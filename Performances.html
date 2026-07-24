@@ -63,9 +63,22 @@
       <h3 style="font-size:22px;margin:48px 0 20px">{{ copy.galleryTitle }}</h3>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px" class="fv-gallery-grid">
         <sc-for list="{{ galleryPhotos }}" as="photo" hint-placeholder-count="6">
-          <div>
-            <div style="border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,0.08);aspect-ratio:3/2;background:var(--sunken)">
-              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ photo.id }}" shape="rect" fit="contain" src="{{ photo.src }}" placeholder="{{ photo.placeholder }}" hint-size="100%,220px"></x-import>
+          <div style="grid-column:{{ photo.col }}">
+            <div style="border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,0.08);aspect-ratio:{{ photo.ratio }};background:var(--sunken)">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ photo.id }}" shape="rect" fit="{{ photo.fit }}" src="{{ photo.src }}" placeholder="{{ photo.placeholder }}" hint-size="100%,220px"></x-import>
+            </div>
+            <div style="margin-top:8px;font-size:14px;color:var(--muted)">{{ photo.caption }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <h3 style="font-size:22px;margin:48px 0 8px">{{ copy.communityTitle }}</h3>
+      <p style="font-size:16px;color:var(--muted);line-height:1.6;margin:0 0 20px;max-width:70ch">{{ copy.communityIntro }}</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px" class="fv-community-grid">
+        <sc-for list="{{ communityPhotos }}" as="photo" hint-placeholder-count="4">
+          <div style="grid-column:{{ photo.col }}">
+            <div style="border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,0.08);aspect-ratio:{{ photo.ratio }};background:var(--sunken)">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ photo.id }}" shape="rect" fit="{{ photo.fit }}" src="{{ photo.src }}" placeholder="{{ photo.placeholder }}" hint-size="100%,220px"></x-import>
             </div>
             <div style="margin-top:8px;font-size:14px;color:var(--muted)">{{ photo.caption }}</div>
           </div>
@@ -78,7 +91,7 @@
 
   <style>
     @media (max-width: 860px) {
-      .fv-gallery-grid { grid-template-columns: repeat(2,1fr) !important; }
+      .fv-gallery-grid, .fv-community-grid { grid-template-columns: repeat(2,1fr) !important; }
       .fv-video-grid, .fv-repertoire-grid { grid-template-columns: 1fr !important; }
     }
   </style>
@@ -93,14 +106,22 @@ class Component extends DCLogic {
       title: "Past Performances",
       intro: "Highlights from our stages across Wisconsin, including the Fox Valley Performing Arts Center and the Oshkosh Grand Opera House, plus community festivals and events.",
       clipsTitle: "Performance Clips",
-      galleryTitle: "Performance Photos",
+      galleryTitle: "Stage Performances",
+      communityTitle: "Community Events",
+      communityIntro: "Sharing Chinese dance at festivals, schools, and celebrations across the Fox Valley.",
+      communityPhotos: [
+        { id: "community-1", caption: "Lunar New Year celebration", placeholder: "Drop a community event photo", src: "media/cp1.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+        { id: "community-2", caption: "Community cultural festival", placeholder: "Drop a community event photo", src: "media/cp2.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+        { id: "community-3", caption: "Local showcase", placeholder: "Drop a community event photo", src: "media/cp3.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+        { id: "community-4", caption: "Neighborhood celebration", placeholder: "Drop a community event photo", src: "media/cp4.png", fit: "cover", col: "auto", ratio: "3 / 2" }
+      ],
       galleryPhotos: [
-        { id: "gallery-1", caption: "Fox Valley Performing Arts Center, 2023", placeholder: "Drop a performance photo", src: "media/c1.jpg" },
-        { id: "gallery-2", caption: "Oshkosh Grand Opera House, 2022", placeholder: "Drop a performance photo", src: "media/c2.png" },
-        { id: "gallery-3", caption: "Lunar New Year Festival", placeholder: "Drop a performance photo" },
-        { id: "gallery-4", caption: "Community Cultural Fair", placeholder: "Drop a performance photo" },
-        { id: "gallery-5", caption: "Solo fan dance showcase", placeholder: "Drop a performance photo" },
-        { id: "gallery-6", caption: "Youth ensemble rehearsal", placeholder: "Drop a performance photo" }
+        { id: "gallery-1", caption: "Fox Valley Performing Arts Center, 2023", placeholder: "Drop a performance photo", src: "media/p1%20left.jpg", fit: "contain", col: "auto", ratio: "3 / 2" },
+        { id: "gallery-2", caption: "Oshkosh Grand Opera House, 2022", placeholder: "Drop a performance photo", src: "media/P1%20middle.jpg", fit: "cover", col: "auto", ratio: "3 / 2" },
+        { id: "gallery-3", caption: "Lunar New Year Festival", placeholder: "Drop a performance photo", src: "media/p1%20right.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+        { id: "gallery-4", caption: "Community Cultural Fair", placeholder: "Drop a performance photo", src: "media/p2%20right.jpg", fit: "cover", col: "auto", ratio: "3 / 2" },
+        { id: "gallery-5", caption: "Solo fan dance showcase", placeholder: "Drop a performance photo", src: "media/P2%20middle.png", fit: "cover", col: "auto", ratio: "3 / 2" },
+        { id: "gallery-6", caption: "Youth ensemble rehearsal", placeholder: "Drop a performance photo", src: "media/p2%20left.jpg", fit: "cover", col: "auto", ratio: "3 / 2" }
       ],
       videoClips: [
         { id: "video-1", caption: "Classical Ribbon Dance - Fox Valley PAC", placeholder: "Drop a video thumbnail", video: "media/dance-clip-web.mp4", hasVideo: true, noVideo: false },
@@ -111,6 +132,7 @@ class Component extends DCLogic {
     return {
       copy,
       galleryPhotos: copy.galleryPhotos,
+      communityPhotos: copy.communityPhotos,
       videoClips: copy.videoClips,
     };
   }
