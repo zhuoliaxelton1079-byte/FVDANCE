@@ -22,6 +22,6 @@ window.PERFORMANCES_COPY = {
   ],
   videoClips: [
     { id: "video-1", caption: "Group Dance Performances", placeholder: "Drop a video thumbnail", video: "media/dance-clip-web.mp4", hasVideo: true, noVideo: false },
-    { id: "video-2", caption: "Ethnic Folk Showcase - Oshkosh Grand Opera House", placeholder: "Drop a video thumbnail", video: "", hasVideo: false, noVideo: true }
+    { id: "video-2", caption: "Solo Dance Performances", placeholder: "Drop a video thumbnail", video: "media/Zhang%20lu%20video%20clip.mp4", hasVideo: true, noVideo: false }
   ]
 };
