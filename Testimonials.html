@@ -26,22 +26,22 @@
   </style>
 </helmet>
 
-<div style="background:var(--page)" data-screen-label="Testimonials">
+<div style="background:var(--page);min-height:100vh;display:flex;flex-direction:column" data-screen-label="Testimonials">
   <dc-import name="SiteNav" active-page="testimonials" hint-size="100%,72px"></dc-import>
 
-  <section style="padding:64px 24px;background:var(--pine-soft)">
-    <div style="max-width:1200px;margin:0 auto">
-      <div style="max-width:70ch;margin:0 auto 48px;text-align:center">
+  <section style="padding:64px clamp(20px,4vw,72px);background:var(--pine-soft);flex:1">
+    <div style="max-width:1720px;margin:0 auto">
+      <div style="font-size:20px;max-width:70ch;margin:0 auto 48px;text-align:center">
         <img src="assets/pptx/image13.png" alt="" style="width:76px;display:block;margin:0 auto 12px;opacity:0.9">
-        <span style="text-transform:uppercase;letter-spacing:0.06em;font-size:13px;font-weight:700;color:var(--red)">{{ copy.eyebrow }}</span>
-        <h2 style="font-size:36px;margin:12px 0 0">{{ copy.title }}</h2>
+        <span style="text-transform:uppercase;letter-spacing:0.06em;font-size:16px;font-weight:700;color:var(--red)">{{ copy.eyebrow }}</span>
+        <h2 style="font-size:clamp(38px,4vw,56px);margin:12px 0 0">{{ copy.title }}</h2>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px" class="fv-testimonial-grid">
         <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
           <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,0.06)">
-            <p style="font-family:'Asap Condensed',sans-serif;font-size:19px;color:var(--pine);line-height:1.45;margin:0 0 16px;font-style:italic">"{{ t.quote }}"</p>
-            <div style="font-size:15px;font-weight:700;color:var(--ink)">{{ t.name }}</div>
-            <div style="font-size:13px;color:var(--muted)">{{ t.role }}</div>
+            <p style="font-family:'Asap Condensed',sans-serif;font-size:26px;color:var(--pine);line-height:1.45;margin:0 0 16px;font-style:italic">"{{ t.quote }}"</p>
+            <div style="font-size:18px;font-weight:700;color:var(--ink)">{{ t.name }}</div>
+            <div style="font-size:16px;color:var(--muted)">{{ t.role }}</div>
           </div>
         </sc-for>
       </div>
@@ -51,7 +51,7 @@
   <dc-import name="SiteFooter" hint-size="100%,120px"></dc-import>
 
   <style>
-    @media (max-width: 860px) {
+    @media (max-width: 960px) {
       .fv-testimonial-grid { grid-template-columns: 1fr !important; }
     }
   </style>
